@@ -1,3 +1,4 @@
+@use "sass:color";
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;800&family=Poppins:wght@100;200;300;400;500;700;800;900&display=swap");
 
 $color-font-primary: #9ad0de;
@@ -38,6 +39,7 @@ body {
   text-align: center;
   overflow: hidden;
   z-index: 20;
+  -webkit-transition: opacity 3s;
   transition: opacity 3s;
   /*  background: green; */
 }
@@ -51,6 +53,7 @@ body {
 
 section {
   height: 100vh;
+  display: -ms-grid;
   display: grid;
   place-content: center;
   font-family: $font-svg-title;
@@ -64,6 +67,7 @@ INTRO
 #section-intro {
   height: 100vh;
   max-height: 100vh;
+  display: -ms-grid;
   display: grid;
   place-content: center;
   font-family: $font-svg-title;
@@ -81,6 +85,7 @@ INTRO
     bottom: 0;
     background: white;
     opacity: 1;
+    -webkit-transition: opacity 3s;
     transition: opacity 3s;
     svg {
       font-family: $font-svg-title;
@@ -91,6 +96,7 @@ INTRO
       }
       rect {
         fill: white;
+        -webkit-mask: url("#title-mask");
         mask: url("#title-mask");
       }
     }
@@ -99,14 +105,15 @@ INTRO
 .two {
   position: relative;
   overflow: hidden;
-  h1 {
+  h2 {
     color: $color-font-secondary;
+    margin: 0.67em 0;
     font-size: $font-size-title;
   }
   p {
     position: relative;
     z-index: -1;
-    color: lighten($color-font-secondary, 8%);
+    color: color.adjust($color-font-secondary, $lightness: 8%, $space: hsl);
     top: 10%;
     left: 20%;
     white-space: nowrap;
@@ -117,14 +124,15 @@ INTRO
 .three {
   position: relative;
   overflow: hidden;
-  h1 {
+  h2 {
     color: $color-font-secondary;
+    margin: 0.67em 0;
     font-size: $font-size-title;
   }
   p {
     position: relative;
     z-index: -1;
-    color: ($color-font-secondary, 8%);
+    color: color.adjust($color-font-secondary, $lightness: 8%, $space: hsl);
     top: -40%;
     left: 20%;
     white-space: nowrap;
@@ -143,9 +151,11 @@ OUTRO
   right: 0;
   width: 100%;
   height: 100vh;
+  display: -ms-grid;
   display: grid;
   place-content: center;
   opacity: 0;
+  -webkit-transition: opacity 12s;
   transition: opacity 12s;
   svg {
     position: relative;
@@ -160,6 +170,7 @@ OUTRO
     /* transform: translate(0 , -20vh); */
     rect {
       fill: white;
+      -webkit-mask: url("#title-mask-outro");
       mask: url("#title-mask-outro");
     }
   }
@@ -189,7 +200,7 @@ OUTRO
 
   .two,
   .three {
-    h1 {
+    h2 {
       font-size: $font-size-title-md;
     }
     p {
@@ -211,7 +222,7 @@ OUTRO
 
   .two,
   .three {
-    h1 {
+    h2 {
       font-size: $font-size-title-sm;
     }
     p {
@@ -223,7 +234,26 @@ OUTRO
     svg {
       font-size: $font-size-outro-sm;
       
+      -webkit-transform: translate(0 , -20vh);
       transform: translate(0 , -20vh);
     }
+  }
+}
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

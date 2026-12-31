@@ -1,10 +1,14 @@
 <!-- Alev Web Dev (c) 2022 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sète, l'île singulière : une ville méditerranéenne entre mer et espace maritime."
+    />
     <link rel="stylesheet" href="style.css" />
     <title>Sète dream</title>
   </head>
@@ -12,11 +16,11 @@
     <div class="line-container">
       <svg
         id="svg-line"
+        aria-hidden="true"
         width="1436"
         height="2776"
         viewBox="0 0 1436 2776"
         fill="none"
-        preserveAspectRation="xMidYMax meet"
         text-anchor="middle"
       >
         <path
@@ -28,8 +32,9 @@
     </div>
 
     <section id="section-intro">
+      <h1 class="visually-hidden">Sète, l'île singulière</h1>
       <div class="svg-title">
-        <svg height="100%" width="100%">
+        <svg height="100%" width="100%" aria-hidden="true">
           <defs>
             <mask id="title-mask" x="0" y="0" height="100%" width="100%">
               <rect x="0" y="0" height="100%" width="100%" />
@@ -47,17 +52,17 @@
     </section>
 
     <section class="two">
-      <h1 class="scroll" data-rate="0.2" data-direction="vertical">Mer</h1>
+      <h2 class="scroll" data-rate="0.2" data-direction="vertical">Mer</h2>
       <p>Méditerranée</p>
     </section>
 
     <section class="three">
-      <h1 class="scroll" data-rate="0.2" data-direction="vertical">maritime</h1>
+      <h2 class="scroll" data-rate="0.2" data-direction="vertical">maritime</h2>
       <p>Espace</p>
     </section>
 
     <section id="section-outro">
-      <svg height="100%" width="100%">
+      <svg height="100%" width="100%" aria-hidden="true">
         <defs>
           <mask id="title-mask-outro" x="0" y="0" height="100%" width="100%">
             <rect x="0" y="0" height="100%" width="100%" />
@@ -70,10 +75,8 @@
       </svg>
 
       <div class="video-container">
-        <video autoplay playsinline muted loop preload>
-          <source
-            src="assets/video/outro.mp4"
-          />
+        <video autoplay playsinline muted loop preload="metadata">
+          <source src="assets/video/outro.mp4" type="video/mp4" />
         </video>
       </div>
     </section>

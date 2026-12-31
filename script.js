@@ -1,59 +1,64 @@
-let path = document.querySelector("path");
-let pathLength = path.getTotalLength();
-let title = document.querySelector("#title-mask text");
+const path = document.querySelector("path");
+const pathLength = path.getTotalLength();
+const targets = document.querySelectorAll(".scroll");
+const lineContainer = document.querySelector(".line-container");
+const outro = document.querySelector("#section-outro");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-path.style.strokeDasharray = pathLength + " " + pathLength;
+if (reducedMotion) {
+  const video = document.querySelector("video");
+  video.autoplay = false;
+  video.pause();
+} else {
+  path.style.strokeDasharray = pathLength + " " + pathLength;
+  path.style.strokeDashoffset = pathLength;
+}
 
-path.style.strokeDashoffset = pathLength;
+function update() {
+  const scrollable =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+  const scrollPercentage = scrollable > 0 ? window.scrollY / scrollable : 0;
 
-window.addEventListener("scroll", () => {
-  var scrollPercentage =
-    (document.documentElement.scrollTop + document.body.scrollTop) /
-    (document.documentElement.scrollHeight -
-      document.documentElement.clientHeight);
-
-  var drawLength = pathLength * scrollPercentage;
-
-  path.style.strokeDashoffset = pathLength - drawLength;
-
-  /*  const heroPicture = document.querySelector(".one").style.opacity=(0.15-scrollPercentage)*10; */
-
-  const target = document.querySelectorAll(".scroll");
-
-  var index = 0,
-    length = target.length;
-  for (index; index < length; index++) {
-    var pos = window.pageYOffset * target[index].dataset.rate;
+  if (!reducedMotion) {
+    path.style.strokeDashoffset = pathLength - pathLength * scrollPercentage;
 
     //for small screen : reduce the rate
-    if(document.documentElement.clientWidth < 800){
-      pos = pos / 2;
-    }
+    const factor = document.documentElement.clientWidth < 800 ? 0.5 : 1;
 
+    targets.forEach((target) => {
+      const { direction, rate, ratex, rateu } = target.dataset;
+      const scroll = window.scrollY * factor;
 
-    console.log(scrollPercentage);
-
-    if (target[index].dataset.direction === "vertical") {
-      target[index].style.transform = "translate3d(0px," + pos + "px, 0px)";
-    } else {
-      var posX = window.pageYOffset * target[index].dataset.ratex;
-      var posY = window.pageYOffset * target[index].dataset.rateu;
-
-      target[index].style.transform =
-        "translate3d(" + posX + "px, " + posY + "px, 0px)";
-    }
+      target.style.transform =
+        direction === "vertical"
+          ? "translate3d(0px," + scroll * rate + "px, 0px)"
+          : "translate3d(" +
+            window.scrollY * ratex +
+            "px, " +
+            window.scrollY * rateu +
+            "px, 0px)";
+    });
   }
-  
+
   //Fade out for path
-  if (scrollPercentage >= 1) {
-    document.querySelector(".line-container").classList.add("fade-out");
+  const atEnd = scrollPercentage >= 1;
+  lineContainer.classList.toggle("fade-out", atEnd);
+  outro.style.opacity = atEnd ? 1 : 0;
+}
 
-    document.querySelector("#section-outro").style.opacity = 1;
-  } else {
-    document.querySelector(".line-container").classList.remove("fade-out");
-    document.querySelector("#section-outro").style.opacity = 0;
-  }
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    update();
+  });
 });
+update();
 
 setTimeout(() => {
   document.querySelector(".svg-title").style.opacity = 0;
